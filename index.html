@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"> 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ChatGPT — HTML-only UI</title>
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="site-title">ChatGPT — HTML-only Interface</h1>
+      <p class="site-description">A lightweight, accessible chat layout using HTML with semantic classes for styling.</p>
+      <hr>
+    </header>
+
+    <main>
+      <!-- Left column: Controls -->
+      <section class="controls" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="controls-heading">Controls & Instructions</h2>
+        <p class="controls-note">Use the form below to submit a prompt. Without JavaScript, the form will POST or GET to a server endpoint that you set.</p>
+
+        <form class="chat-form" method="get" action="#" aria-label="Chat controls">
+          <div class="field">
+            <label for="role">Role:</label>
+            <select id="role" name="role" class="form-select" title="Select the message role">
+              <option value="user" selected>User</option>
+              <option value="system">System</option>
+              <option value="assistant">Assistant</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="model">Model:</label>
+            <select id="model" name="model" class="form-select" title="Select model">
+              <option value="gpt-4o">gpt-4o</option>
+              <option value="gpt-4">gpt-4</option>
+              <option value="gpt-3.5">gpt-3.5</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Prompt (enter your message)</legend>
+            <textarea id="message" name="message" class="form-textarea" rows="6" cols="72" placeholder="Type your message here..." required></textarea>
+          </fieldset>
+
+          <p class="form-actions">
+            <input type="submit" value="Send" class="btn btn-primary"> 
+            <input type="reset" value="Clear" class="btn btn-reset">
+          </p>
+        </form>
+
+        <hr>
+
+        <section class="examples">
+          <h3>Quick tips</h3>
+          <ul>
+            <li>Work on a separate branch for major changes.</li>
+            <li>Use descriptive commit messages.</li>
+            <li>Do not commit secrets or credentials.</li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- Right column: Conversation -->
+      <section class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading" class="history-heading">Conversation</h2>
+
+        <ol class="conversation">
+          <li class="message system" aria-label="System message">
+            <article>
+              <header>
+                <strong>System</strong>
+                <small> — instructions</small>
+              </header>
+              <blockquote>
+                <p>You are a helpful assistant. Keep responses concise and clear.</p>
+              </blockquote>
+              <footer>
+                <time datetime="2025-10-25T15:00:00Z">2025-10-25 15:00 UTC</time>
+              </footer>
+            </article>
+          </li>
+
+          <li class="message user" aria-label="User message">
+            <article>
+              <header>
+                <strong>User</strong>
+                <small> — question</small>
+              </header>
+              <pre><code>How do I center a div with HTML only?</code></pre>
+              <footer>
+                <time datetime="2025-10-25T15:05:00Z">2025-10-25 15:05 UTC</time>
+              </footer>
+            </article>
+          </li>
+
+          <li class="message assistant" aria-label="Assistant message">
+            <article>
+              <header>
+                <strong>Assistant</strong>
+                <small> — reply</small>
+              </header>
+              <p>With HTML alone you have limited control — most layout comes from CSS. However, for simple centering you can use tables or the align attribute on older elements.</p>
+              <details>
+                <summary>Legacy example (HTML-only)</summary>
+                <pre><code>&lt;table width="100%"&gt;
+  &lt;tr&gt;
+    &lt;td align="center"&gt;
+      &lt;div&gt;Centered content&lt;/div&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+              </details>
+              <footer>
+                <time datetime="2025-10-25T15:06:00Z">2025-10-25 15:06 UTC</time>
+              </footer>
+            </article>
+          </li>
+        </ol>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <hr>
+      <p>Static HTML Chat template — classes added for easier styling. Built for clarity and server-side rendering.</p>
+    </footer>
+  </div>
+</body>
+</html>
